@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A crop yield forecasting model built on multi-satellite data made available by NASA | Abel da Silva Cruvinel</title>
-<meta name="description" content="A predictive soybean yield model built only on multi-satellite climate data supplied by NASA, with no weather station. It combines gradient boosting with Shap">
+<meta name="description" content="A crop yield forecasting model developed in my PhD with multi-satellite climate data made available by NASA. The model has intellectual property registered wi">
 <link rel="canonical" href="https://abelsilvaeng.github.io/en/projetos/tese-soja-satelite/">
 <link rel="alternate" hreflang="pt-BR" href="https://abelsilvaeng.github.io/projetos/tese-soja-satelite/">
 <link rel="alternate" hreflang="en" href="https://abelsilvaeng.github.io/en/projetos/tese-soja-satelite/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A crop yield forecasting model built on multi-satellite data made available by NASA | Abel da Silva Cruvinel">
-<meta property="og:description" content="A predictive soybean yield model built only on multi-satellite climate data supplied by NASA, with no weather station. It combines gradient boosting with Shap">
+<meta property="og:description" content="A crop yield forecasting model developed in my PhD with multi-satellite climate data made available by NASA. The model has intellectual property registered wi">
 <meta name="theme-color" content="#FAFAF7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F766E'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%23fff'%3EAC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -26,30 +26,31 @@
 <header class="case-head"><div class="wrap">
 <p class="crumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#trabalhos">Featured projects</a></p>
 <h1>A crop yield forecasting model built on multi-satellite data made available by NASA</h1>
-<p class="lede">A predictive soybean yield model built only on multi-satellite climate data supplied by NASA, with no weather station. It combines gradient boosting with Shapley values, from game theory, to select the variables that most affect yield at each crop stage. UFU filed the method as a patent application.</p>
+<p class="lede">A crop yield forecasting model developed in my PhD with multi-satellite climate data made available by NASA. The model has intellectual property registered with the Federal University of Uberlândia, and the method details are not disclosed.</p>
 <div class="case-top">
-<p class="case-num"><strong class="mono">Patent application</strong><span>BR 10 2025 019783 9 (INPI, owned by UFU), covering the thesis method</span></p>
+<p class="case-num"><strong class="mono">Intellectual property</strong><span>registered with the Federal University of Uberlândia</span></p>
 <dl class="case-meta"><div><dt>Where</dt><dd>UFU, PhD</dd></div><div><dt>Period</dt><dd class="mono">2019 - 2025</dd></div><div><dt>Role</dt><dd>Author of the research, the code and the dissertation.</dd></div></dl>
 </div>
-<section class="ficha5" aria-label="Project sheet"><h2>Project sheet</h2><dl><div><dt>Task</dt><dd>Regression of municipal soybean production (tonnes) from satellite climate</dd></div><div><dt>Data and scale</dt><dd>34 seasons (1989 to 2022) in northern Mato Grosso, 24 FLDAS/NOAH variables and 216 seasonal features</dd></div><div><dt>Method and validation</dt><dd>Validation set held out from training, with RMSE, MAE and residual analysis</dd></div><div><dt>Result</dt><dd>Thesis approved on 20 Oct 2025 and method filed as patent application BR 10 2025 019783 9</dd></div></dl></section>
+
 
 </div></header>
 <div class="wrap case-body">
 <div class="case-main">
 
-<section class="case-sec"><h2>Problem</h2><p>Crop forecasting in Brazil depends on weather stations, which have gaps and sparse coverage exactly in the country&#x27;s largest soybean region. The thesis question: can satellites replace the station?</p></section>
-<section class="case-sec"><h2>Data and scale</h2><ul><li>Monthly FLDAS/NOAH series (NASA), downloaded automatically with file integrity logging.</li><li>24 climate variables turned into 216 features per season, organized by the months of the soybean cycle.</li><li>Municipal production from IBGE/SIDRA, 1989 to 2022.</li></ul></section>
-<section class="case-sec"><h2>Approach</h2><ul><li>Automated download of 34 FLDAS/NOAH seasons and extraction of 24 variables per municipality from NetCDF (xarray).</li><li>216 features organized by the months of the soybean cycle, joined to IBGE/SIDRA municipal production from 1989 to 2022.</li><li>Gradient-boosted decision trees with z-score standardization, evaluated outside training.</li><li>Shapley values (SHAP) to rank each variable by month and crop stage.</li></ul></section>
-<section class="case-sec case-val"><h2>How I validated it</h2><ul><li>Evaluation on a set held out from training, with RMSE, MAE and residual analysis.</li><li>Observed versus predicted per season.</li></ul></section>
-<section class="case-sec case-res"><h2>Result</h2><ul><li>Water balance and radiation were the most decisive groups; the top variable was October subsurface runoff.</li><li>Thesis defended and approved on 20 Oct 2025.</li><li>UFU filed the method as patent application BR 10 2025 019783 9, with my advisor and me as co-inventors.</li></ul></section>
+
+
+
+
+
 <section class="case-sec"><h2>My role</h2><p>Author of the research, the code and the dissertation. Co-inventor of the patent application with my advisor.</p></section>
 
-<section class="case-sec case-pat"><h2>Patent application BR 10 2025 019783 9</h2><p>The application was filed on 16 September 2025, with the Federal University of Uberlândia as owner. Its registered title translates as &quot;Method for forecasting agricultural yield through automatic selection of climate variables derived from remote sensing&quot;. It is a filed application, not a granted patent, and the technical content only becomes public once INPI publishes it.</p><ul><li>Application filed: BR 10 2025 019783 9, invention patent</li><li>Filed with INPI on 16 September 2025</li><li>Owner: Federal University of Uberlândia</li></ul><p><a class="more" href="../../index.html#patente-inpi">See the application under Education and research</a></p></section>
+
 </div>
 <aside class="case-side">
-<h2>Stack</h2><ul class="tags"><li>Python</li><li>xarray</li><li>NetCDF</li><li>FLDAS/NOAH (NASA)</li><li>IBGE/SIDRA</li><li>Gradient boosting</li><li>SHAP</li><li>scikit-learn</li></ul>
-<h2>Sources and links</h2><ul class="ext"><li><a href="https://repositorio.ufu.br/handle/123456789/48187" rel="noopener">Thesis in the UFU repository (full text under embargo until 2027)</a></li><li><a href="http://doi.org/10.14393/ufu.te.2026.48" rel="noopener">Thesis DOI</a></li></ul>
-<p class="case-cv"><a class="btn btn-solid" href="../../../assets/cv/ABEL_DA_SILVA_CRUVINEL_CV_SENIOR_DATA_SCIENTIST_2026-11_EN.pdf" download>Download CV (PDF)</a><a class="mail" href="mailto:abelsilva.eng@gmail.com">abelsilva.eng@gmail.com</a></p>
+<h2>Stack</h2><ul class="tags"><li>Python</li><li>Remote sensing</li><li>Artificial intelligence</li></ul>
+
+<p class="case-cv"><a class="btn btn-solid" href="../../../assets/cv/ABEL_DA_SILVA_CRUVINEL_CV_SENIOR_DATA_SCIENTIST_2026-11_EN.pdf" download>Download CV (PDF)</a></p>
+<ul class="case-contato"><li><span>Phone and WhatsApp</span><a href="https://wa.me/5534992400486" rel="noopener">(34) 99240-0486</a></li><li><span>E-mail</span><a href="mailto:abelsilva.eng@gmail.com">abelsilva.eng@gmail.com</a></li><li><span>LinkedIn</span><a href="https://www.linkedin.com/in/abeldasilvacruvinel/" rel="noopener">linkedin.com/in/abeldasilvacruvinel</a></li><li><span>GitHub</span><a href="https://github.com/abelsilvaeng" rel="noopener">github.com/abelsilvaeng</a></li><li><span>Lattes</span><a href="https://lattes.cnpq.br/5608090350420567" rel="noopener">lattes.cnpq.br/5608090350420567</a></li><li><span>Location</span>Belo Horizonte - MG</li></ul>
 </aside>
 </div>
 <nav class="case-nav" aria-label="Featured projects"><div class="wrap"><a href="../../projetos/painel-minas-dados/index.html"><span>Previous</span>Minas em Dados Territoriais: public dashboard with an AI agent</a><a href="../../projetos/piat/index.html"><span>Next case study</span>PIAT: crop forecasts and AI agents for cooperatives</a></div></nav>

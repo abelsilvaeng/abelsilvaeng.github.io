@@ -894,3 +894,9 @@ main .case-sec li,main .pj-cols li,main .como-i p{text-align:justify;-webkit-hyp
 .loop-seta-ant{left:8px}.loop-seta-prox{right:8px}
 @media (max-width:1100px){.loop-seta{top:calc((100cqw - var(--g)) / 2 * 10 / 16 / 2 - 22px)}}
 @media (max-width:640px){.loop-seta{top:calc(100cqw * 10 / 16 / 2 - 22px)}}
+
+/* contatos na lateral dos projetos */
+.case-contato{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:.92rem}
+.case-contato li{display:grid;gap:2px}
+.case-contato span{font-size:.78rem;color:var(--ink-3,#64748b)}
+.case-contato a{overflow-wrap:anywhere}
