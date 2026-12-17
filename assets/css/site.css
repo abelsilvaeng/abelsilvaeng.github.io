@@ -856,17 +856,17 @@ details.par5[open] .gantt{margin-top:18px}
 .loop{--g:28px;position:relative;overflow-x:auto;margin-top:8px}
 .loop.on{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
 .loop .loop-track{display:flex;flex-wrap:nowrap;gap:var(--g);width:max-content}
-.loop.on .loop-track{animation:loopx var(--dur,60s) linear infinite}
-.loop.on:hover .loop-track,.loop.on:focus-within .loop-track,.loop.on.pausa .loop-track{animation-play-state:paused}
-@keyframes loopx{to{transform:translateX(calc(-50% - var(--g) / 2))}}
+.loop.on .loop-track{will-change:transform}
+.loop.on .loop-track.anda{transition:transform .7s ease-in-out}
 .loop-cards .card{flex:none;width:300px;display:flex;flex-direction:column;grid-row:auto}
 .loop-btn-mun{margin:6px 0 0}
 .loop-cards .card-p{-webkit-line-clamp:3}
 .loop-mun{--g:14px}
 .inst-in .loop .logos.loop-track{display:flex;grid-template-columns:none;gap:var(--g)}
 .loop-mun .lg-item{flex:none;width:96px}
+.loop-lg0 .lg-item,.loop-lg1 .lg-item{width:150px}
 .loop-btn{margin-top:10px;min-height:36px;padding:0 14px;border:1px solid var(--rule-2);border-radius:6px;background:var(--surface);font:500 13px/1 var(--sans);color:var(--ink);cursor:pointer}
 .loop-btn:hover{border-color:var(--ink)}
 .ia-cap{margin-top:6px;font:500 12px/1.3 var(--mono);color:var(--muted)}
 @media (max-width:640px){.loop-cards .card{width:262px}.loop{--g:18px}.loop-mun{--g:10px}.loop-mun .lg-item{width:84px}}
-@media (prefers-reduced-motion:reduce){.loop.on .loop-track{animation:none}}
+

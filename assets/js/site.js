@@ -55,34 +55,44 @@
 })();
 
 /* rodada 6: loop */
-/* Fila contínua de projetos e de municípios. A cópia da fila é só visual (aria-hidden, inerte, sem foco).
-   Passo: a área visível se renova a cada 15 segundos, igual nas duas filas. Pausa ao passar o mouse, com foco no teclado ou pelo botão. */
+/* Filas de projetos e de logos: a cada 3 segundos avançam um item. A cópia da fila é só visual (aria-hidden, inerte, sem foco).
+   Pausa ao passar o mouse, com foco no teclado ou pelo botão. Sem movimento para quem pede menos animação. */
 (function () {
   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduz) return;
-  var SEG = 15, en = document.documentElement.lang === 'en';
+  var PASSO = 3000, en = document.documentElement.lang === 'en';
   var txt = en ? ['Pause motion', 'Resume motion'] : ['Pausar movimento', 'Retomar movimento'];
+  var filas = [];
   Array.prototype.forEach.call(document.querySelectorAll('[data-loop]'), function (box) {
     var tr = box.querySelector('.loop-track');
-    if (!tr) return;
+    if (!tr || tr.children.length < 2) return;
+    var n = tr.children.length;
     Array.prototype.slice.call(tr.children).forEach(function (k) {
       var c = k.cloneNode(true);
       c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
-      Array.prototype.forEach.call(c.querySelectorAll('a,button,[tabindex]'), function (a) { a.setAttribute('tabindex', '-1'); });
+      Array.prototype.forEach.call(c.querySelectorAll('a,button,[tabindex]'), function (x) { x.setAttribute('tabindex', '-1'); });
       Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); });
       tr.appendChild(c);
     });
-    function passo() {
-      var vel = Math.max(box.clientWidth, 1) / SEG;            // px por segundo
-      tr.style.setProperty('--dur', ((tr.scrollWidth / 2) / vel).toFixed(1) + 's');
-    }
-    passo(); window.addEventListener('resize', passo);
+    var f = { box: box, tr: tr, n: n, i: 0, sobre: false };
+    box.addEventListener('mouseenter', function () { f.sobre = true; });
+    box.addEventListener('mouseleave', function () { f.sobre = false; });
+    box.addEventListener('focusin', function () { f.sobre = true; });
+    box.addEventListener('focusout', function () { f.sobre = false; });
+    tr.addEventListener('transitionend', function () {
+      if (f.i >= f.n) { tr.classList.remove('anda'); f.i -= f.n; mover(f); }
+    });
     box.classList.add('on');
-    if (box.classList.contains('loop-mun')) return;          // os municípios dividem um botão só, abaixo dos logos
-    botao([box], box);
+    filas.push(f);
   });
-  var mun = document.querySelectorAll('.loop-mun.on'), inst = document.getElementById('instituicoes');
-  if (mun.length && inst) botao(Array.prototype.slice.call(mun), inst, 'loop-btn-mun');
+  function mover(f) { f.tr.style.transform = 'translateX(' + (-f.tr.children[f.i].offsetLeft) + 'px)'; }
+  setInterval(function () {
+    filas.forEach(function (f) {
+      if (f.sobre || f.box.classList.contains('pausa') || document.hidden) return;
+      f.tr.classList.add('anda'); f.i += 1; mover(f);
+    });
+  }, PASSO);
+  window.addEventListener('resize', function () { filas.forEach(function (f) { f.tr.classList.remove('anda'); mover(f); }); });
   function botao(boxes, depois, cls) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'loop-btn' + (cls ? ' ' + cls : ''); b.textContent = txt[0]; b.setAttribute('aria-pressed', 'false');
@@ -93,4 +103,8 @@
     });
     depois.parentNode.insertBefore(b, depois.nextSibling);
   }
+  filas.forEach(function (f) { if (!f.box.classList.contains('loop-mun')) botao([f.box], f.box); });
+  var mun = filas.filter(function (f) { return f.box.classList.contains('loop-mun'); }).map(function (f) { return f.box; });
+  var inst = document.getElementById('instituicoes');
+  if (mun.length && inst) botao(mun, inst, 'loop-btn-mun');
 })();
