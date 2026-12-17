@@ -89,6 +89,7 @@
   filas.forEach(function (f) {                                // cada fila no seu passo: projetos a cada 15 s, logos a cada 3 s
     setInterval(function () {
       if (f.sobre || f.box.classList.contains('pausa') || document.hidden) return;
+      if (f.ultimo && Date.now() - f.ultimo < 4000) return;   // logo depois de um clique na seta, espera
       f.tr.classList.add('anda'); f.i += 1; mover(f);
     }, parseInt(f.box.getAttribute('data-passo'), 10) || PASSO);
   });
@@ -103,7 +104,21 @@
     });
     depois.parentNode.insertBefore(b, depois.nextSibling);
   }
-  filas.forEach(function (f) { if (!f.box.classList.contains('loop-mun')) botao([f.box], f.box); });
+  filas.forEach(function (f) { if (!f.box.classList.contains('loop-mun')) { botao([f.box], f.box); setas(f); } });
+  // setas para passar os projetos à mão
+  function setas(f) {
+    var en2 = en, w = document.createElement('div'); w.className = 'loop-setas';
+    [['ant', en2 ? 'Previous project' : 'Projeto anterior', '\u2039', -1], ['prox', en2 ? 'Next project' : 'Próximo projeto', '\u203A', 1]].forEach(function (d) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'loop-seta loop-seta-' + d[0]; b.setAttribute('aria-label', d[1]); b.textContent = d[2];
+      b.addEventListener('click', function () { passa(f, d[3]); });
+      w.appendChild(b);
+    });
+    f.box.appendChild(w);
+  }
+  function passa(f, dir) {
+    if (dir < 0 && f.i === 0) { f.tr.classList.remove('anda'); f.i = f.n; mover(f); void f.tr.offsetWidth; }
+    f.tr.classList.add('anda'); f.i += dir; mover(f); f.ultimo = Date.now();
+  }
   var mun = filas.filter(function (f) { return f.box.classList.contains('loop-mun'); }).map(function (f) { return f.box; });
   var inst = document.getElementById('instituicoes');
   if (mun.length && inst) botao(mun, inst, 'loop-btn-mun');

@@ -885,3 +885,12 @@ main .case-sec li,main .pj-cols li,main .como-i p{text-align:justify;-webkit-hyp
 
 /* capa no caso: menor, para não pesar sobre o texto */
 .case-main .capa-lead{max-width:560px}
+
+/* setas do carrossel de projetos */
+.loop-cards{position:relative}
+.loop-setas{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none}
+.loop-seta{pointer-events:auto;position:absolute;top:calc((100cqw - 3 * var(--g)) / 4 * 10 / 16 / 2 - 22px);width:44px;height:44px;border-radius:50%;border:1px solid var(--rule-2);background:rgba(255,255,255,.94);color:var(--ink);font:400 30px/1 var(--serif);cursor:pointer;box-shadow:0 2px 10px rgba(15,23,42,.18);display:flex;align-items:center;justify-content:center;padding-bottom:4px}
+.loop-seta:hover{background:var(--ink);color:#fff}
+.loop-seta-ant{left:8px}.loop-seta-prox{right:8px}
+@media (max-width:1100px){.loop-seta{top:calc((100cqw - var(--g)) / 2 * 10 / 16 / 2 - 22px)}}
+@media (max-width:640px){.loop-seta{top:calc(100cqw * 10 / 16 / 2 - 22px)}}
