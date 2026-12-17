@@ -55,7 +55,7 @@
 })();
 
 /* rodada 6: loop */
-/* Filas de projetos e de logos: a cada 3 segundos avançam um item. A cópia da fila é só visual (aria-hidden, inerte, sem foco).
+/* Filas de projetos e de logos: avançam um item por vez (projetos a cada 15 s, logos a cada 3 s). A cópia da fila é só visual (aria-hidden, inerte, sem foco).
    Pausa ao passar o mouse, com foco no teclado ou pelo botão. Sem movimento para quem pede menos animação. */
 (function () {
   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -86,12 +86,12 @@
     filas.push(f);
   });
   function mover(f) { f.tr.style.transform = 'translateX(' + (-f.tr.children[f.i].offsetLeft) + 'px)'; }
-  setInterval(function () {
-    filas.forEach(function (f) {
+  filas.forEach(function (f) {                                // cada fila no seu passo: projetos a cada 15 s, logos a cada 3 s
+    setInterval(function () {
       if (f.sobre || f.box.classList.contains('pausa') || document.hidden) return;
       f.tr.classList.add('anda'); f.i += 1; mover(f);
-    });
-  }, PASSO);
+    }, parseInt(f.box.getAttribute('data-passo'), 10) || PASSO);
+  });
   window.addEventListener('resize', function () { filas.forEach(function (f) { f.tr.classList.remove('anda'); mover(f); }); });
   function botao(boxes, depois, cls) {
     var b = document.createElement('button');

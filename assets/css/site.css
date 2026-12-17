@@ -874,3 +874,11 @@ details.par5[open] .gantt{margin-top:18px}
 /* texto justificado (pedido do Abel, 17/12/2026): parágrafos e itens de lista corridos, com hifenização */
 main p:not(.card-meta):not(.card-res):not(.crumb):not(.case-num):not(.inst-h):not(.lg-cap):not(.sec-cta):not(.case-cta):not(.case-cv),
 main .case-sec li,main .pj-cols li,main .como-i p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+
+/* projetos: cartões inteiros na tela, sem corte nas bordas nem no texto */
+.loop-cards{container-type:inline-size}
+.loop-cards.on{-webkit-mask-image:none;mask-image:none}
+.loop-cards .card{width:calc((100cqw - 3 * var(--g)) / 4)}
+.loop-cards .card-p{display:block;-webkit-line-clamp:unset;overflow:visible}
+@media (max-width:1100px){.loop-cards .card{width:calc((100cqw - var(--g)) / 2)}}
+@media (max-width:640px){.loop-cards .card{width:100cqw}}
