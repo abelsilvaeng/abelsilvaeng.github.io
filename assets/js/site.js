@@ -53,3 +53,44 @@
   });
   openTo();
 })();
+
+/* rodada 6: loop */
+/* Fila contínua de projetos e de municípios. A cópia da fila é só visual (aria-hidden, inerte, sem foco).
+   Passo: a área visível se renova a cada 15 segundos, igual nas duas filas. Pausa ao passar o mouse, com foco no teclado ou pelo botão. */
+(function () {
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduz) return;
+  var SEG = 15, en = document.documentElement.lang === 'en';
+  var txt = en ? ['Pause motion', 'Resume motion'] : ['Pausar movimento', 'Retomar movimento'];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-loop]'), function (box) {
+    var tr = box.querySelector('.loop-track');
+    if (!tr) return;
+    Array.prototype.slice.call(tr.children).forEach(function (k) {
+      var c = k.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
+      Array.prototype.forEach.call(c.querySelectorAll('a,button,[tabindex]'), function (a) { a.setAttribute('tabindex', '-1'); });
+      Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); });
+      tr.appendChild(c);
+    });
+    function passo() {
+      var vel = Math.max(box.clientWidth, 1) / SEG;            // px por segundo
+      tr.style.setProperty('--dur', ((tr.scrollWidth / 2) / vel).toFixed(1) + 's');
+    }
+    passo(); window.addEventListener('resize', passo);
+    box.classList.add('on');
+    if (box.classList.contains('loop-mun')) return;          // os municípios dividem um botão só, abaixo dos logos
+    botao([box], box);
+  });
+  var mun = document.querySelectorAll('.loop-mun.on'), inst = document.getElementById('instituicoes');
+  if (mun.length && inst) botao(Array.prototype.slice.call(mun), inst, 'loop-btn-mun');
+  function botao(boxes, depois, cls) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'loop-btn' + (cls ? ' ' + cls : ''); b.textContent = txt[0]; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () {
+      var p = !boxes[0].classList.contains('pausa');
+      boxes.forEach(function (x) { x.classList.toggle('pausa', p); });
+      b.textContent = txt[p ? 1 : 0]; b.setAttribute('aria-pressed', p ? 'true' : 'false');
+    });
+    depois.parentNode.insertBefore(b, depois.nextSibling);
+  }
+})();

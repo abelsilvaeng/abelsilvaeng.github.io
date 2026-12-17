@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APIGEO Lab: highway safety on a single map | Abel da Silva Cruvinel</title>
+<meta name="description" content="A lab of highway safety products I created at the PRF on top of the APIGEO routing core. The pilot, in Paraná, runs twelve products on the same road map and t">
+<link rel="canonical" href="https://abelsilvaeng.github.io/en/projetos/apigeo-lab/">
+<link rel="alternate" hreflang="pt-BR" href="https://abelsilvaeng.github.io/projetos/apigeo-lab/">
+<link rel="alternate" hreflang="en" href="https://abelsilvaeng.github.io/en/projetos/apigeo-lab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="APIGEO Lab: highway safety on a single map | Abel da Silva Cruvinel">
+<meta property="og:description" content="A lab of highway safety products I created at the PRF on top of the APIGEO routing core. The pilot, in Paraná, runs twelve products on the same road map and t">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F766E'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%23fff'%3EAC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body class="inner">
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="../../index.html">Abel da Silva Cruvinel</a>
+<nav class="top-nav" aria-label="Sections"><a href="../../index.html#trabalhos">Projects</a><a href="../../index.html#agentes">AI agents</a><a href="../../index.html#stack">Stack</a><a href="../../index.html#historico">Experience</a><a href="../../index.html#formacao">Education</a><a href="../../index.html#contato">Contact</a></nav>
+<div class="top-act"><div class="lang" role="group" aria-label="Language"><a href="../../../projetos/apigeo-lab/index.html" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><span class="on" aria-current="true">EN</span></div><a class="btn btn-solid btn-sm" href="../../../assets/cv/ABEL_DA_SILVA_CRUVINEL_CV_SENIOR_DATA_SCIENTIST_2026-11_EN.pdf" download>Download CV</a></div>
+</div></header>
+<main id="conteudo" class="case">
+<header class="case-head"><div class="wrap">
+<p class="crumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#trabalhos">Featured projects</a></p>
+<h1>APIGEO Lab: highway safety on a single map</h1>
+<p class="lede">A lab of highway safety products I created at the PRF on top of the APIGEO routing core. The pilot, in Paraná, runs twelve products on the same road map and the same routing engine, from emergency call dispatch to road closures.</p>
+<div class="case-top">
+<p class="case-num"><strong class="mono">12</strong><span>products on one road graph, piloted in Paraná</span></p>
+<dl class="case-meta"><div><dt>Where</dt><dd>PRF/DTIC</dd></div><div><dt>Period</dt><dd class="mono">2026</dd></div><div><dt>Role</dt><dd>I conceived and built APIGEO Lab on top of APIGEO.</dd></div></dl>
+</div>
+<section class="ficha5" aria-label="Project sheet"><h2>Project sheet</h2><dl><div><dt>Task</dt><dd>Geocoding, routing and spatial analysis for highway operations</dd></div><div><dt>Data and scale</dt><dd>OpenStreetMap network with 15.3 million segments, open crash and speed data, and simulated layers</dd></div><div><dt>Method and validation</dt><dd>Pilot in Paraná, presented to the PRF on 16 Dec 2026</dd></div><div><dt>Result</dt><dd>Twelve products on one road graph</dd></div></dl></section>
+
+</div></header>
+<div class="wrap case-body">
+<div class="case-main">
+<figure class="lead-fig capa capa-lead"><img src="../../../assets/img/capas/apigeo-lab.jpg" alt="AI-generated illustration: highways at night through hills, with computed routes highlighted." width="1280" height="800" class="capa-img"><figcaption class="ia-cap">AI-generated illustration</figcaption></figure>
+<section class="case-sec"><h2>Problem</h2><p>Each operational question tends to get its own tool, with its own map and distance rule, and the numbers stop agreeing. APIGEO Lab tests the opposite: one road graph and one routing engine serving every product.</p></section>
+<section class="case-sec"><h2>Data and scale</h2><ul><li>OpenStreetMap road network with 15.3 million segments, built as a routing graph.</li><li>4,296 km of federal highway measured in the Paraná pilot.</li><li>Crashes and speed come from PRF open data. Patrol positions, criminal incidents, invoices and plate reads are simulated in the pilot.</li></ul></section>
+<section class="case-sec"><h2>Approach</h2><ul><li>Road graph in PostgreSQL/PostGIS and pgRouting, reusing the routing core of APIGEO, the geocoding API in production.</li><li>Python, FastAPI, Redis and Docker services shared by every product.</li><li>Emergency dispatch, incidents, response, coverage, crashes and critical segments on the same map.</li><li>Speed, patrol, escort, border, cargo and road closure products on the same routing engine.</li></ul></section>
+<section class="case-sec case-val"><h2>How I validated it</h2><ul><li>All twelve products demonstrated in the technical presentation to the PRF on 16 Dec 2026.</li><li>Same graph and same routing rule on every screen, so products never disagree on a number.</li></ul></section>
+<section class="case-sec case-res"><h2>Result</h2><ul><li>Paraná pilot with twelve products running on a single base.</li><li>APIGEO routing core, which already geocodes the 13,758 Projeto Mapear sites, reused.</li></ul></section>
+<section class="case-sec"><h2>My role</h2><p>I conceived and built APIGEO Lab on top of APIGEO.</p></section>
+
+
+</div>
+<aside class="case-side">
+<h2>Stack</h2><ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL/PostGIS</li><li>pgRouting</li><li>Redis</li><li>Docker</li><li>OpenStreetMap</li></ul>
+
+<p class="case-cv"><a class="btn btn-solid" href="../../../assets/cv/ABEL_DA_SILVA_CRUVINEL_CV_SENIOR_DATA_SCIENTIST_2026-11_EN.pdf" download>Download CV (PDF)</a><a class="mail" href="mailto:abelsilva.eng@gmail.com">abelsilva.eng@gmail.com</a></p>
+</aside>
+</div>
+<nav class="case-nav" aria-label="Featured projects"><div class="wrap"><a href="../../projetos/spectral-multiband/index.html"><span>Previous</span>Spectral Multiband Decomposition: KV cache compression in LLMs</a><a href="../../projetos/painel-minas-dados/index.html"><span>Next case study</span>Minas em Dados Territoriais: public dashboard with an AI agent</a></div></nav>
+</main>
+<footer class="foot"><div class="wrap foot-in">
+<p><strong>Abel da Silva Cruvinel</strong><br>Senior Data Scientist | LLM | AI | Machine Learning | Geoprocessing | Geospatial Analytics | R&amp;D | Climate Change | Mining | Transport Infrastructure</p>
+<p><a href="mailto:abelsilva.eng@gmail.com">abelsilva.eng@gmail.com</a><br><a href="https://www.linkedin.com/in/abeldasilvacruvinel/" rel="noopener">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://lattes.cnpq.br/5608090350420567" rel="noopener">Lattes</a></p>
+<p><a href="../../cv/index.html">Full CV</a><br><a href="../../../assets/cv/ABEL_DA_SILVA_CRUVINEL_CV_SENIOR_DATA_SCIENTIST_2026-11_EN.pdf" download>Download CV (PDF)</a></p>
+<p class="foot-note">Hand-built in HTML, CSS and Python. No trackers.</p>
+</div></footer>
+<script src="../../../assets/js/site.js" defer></script>
+</body>
+</html>

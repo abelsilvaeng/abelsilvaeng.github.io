@@ -1,1 +1,65 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>PIAT</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../../index.html#piat"><link rel="canonical" href="../../index.html#piat"></head><body><p><a href="../../index.html#piat">PIAT</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIAT: crop forecasts and AI agents for cooperatives | Abel da Silva Cruvinel</title>
+<meta name="description" content="A GFX GEO platform, in development, that brings my PhD yield model to small and family farms through their cooperatives. Specialized AI agents will answer for">
+<link rel="canonical" href="https://abelsilvaeng.github.io/en/projetos/piat/">
+<link rel="alternate" hreflang="pt-BR" href="https://abelsilvaeng.github.io/projetos/piat/">
+<link rel="alternate" hreflang="en" href="https://abelsilvaeng.github.io/en/projetos/piat/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PIAT: crop forecasts and AI agents for cooperatives | Abel da Silva Cruvinel">
+<meta property="og:description" content="A GFX GEO platform, in development, that brings my PhD yield model to small and family farms through their cooperatives. Specialized AI agents will answer for">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F766E'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%23fff'%3EAC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body class="inner">
+<a class="skip" href="#conteudo">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="../../index.html">Abel da Silva Cruvinel</a>
+<nav class="top-nav" aria-label="Sections"><a href="../../index.html#trabalhos">Projects</a><a href="../../index.html#agentes">AI agents</a><a href="../../index.html#stack">Stack</a><a href="../../index.html#historico">Experience</a><a href="../../index.html#formacao">Education</a><a href="../../index.html#contato">Contact</a></nav>
+<div class="top-act"><div class="lang" role="group" aria-label="Language"><a href="../../../projetos/piat/index.html" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><span class="on" aria-current="true">EN</span></div><a class="btn btn-solid btn-sm" href="../../../assets/cv/ABEL_DA_SILVA_CRUVINEL_CV_SENIOR_DATA_SCIENTIST_2026-11_EN.pdf" download>Download CV</a></div>
+</div></header>
+<main id="conteudo" class="case">
+<header class="case-head"><div class="wrap">
+<p class="crumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#trabalhos">Featured projects</a></p>
+<h1>PIAT: crop forecasts and AI agents for cooperatives</h1>
+<p class="lede">A GFX GEO platform, in development, that brings my PhD yield model to small and family farms through their cooperatives. Specialized AI agents will answer for the coordinates of each farm: expected yield, season and crop investment planning, silage for the silo and dairy planning.</p>
+<div class="case-top">
+<p class="case-num"><strong class="mono">3</strong><span>crops estimated per 5.5 km cell in 25 municipalities; product in development</span></p>
+<dl class="case-meta"><div><dt>Where</dt><dd>GFX GEO</dd></div><div><dt>Period</dt><dd class="mono">2026, in development</dd></div><div><dt>Role</dt><dd>Author of the data asset, the model and the agent design, through GFX GEO.</dd></div></dl>
+</div>
+<section class="ficha5" aria-label="Project sheet"><h2>Project sheet</h2><dl><div><dt>Task</dt><dd>Per-cell yield regression for soybean, maize and sorghum, with AI agents on top</dd></div><div><dt>Data and scale</dt><dd>25 municipalities in Alto Paranaíba (Minas Gerais), 2001 to 2023 seasons, cells of about 5.5 km</dd></div><div><dt>Method and validation</dt><dd>Leave-one-year-out, preprocessing inside the fold, placebo control</dd></div><div><dt>Result</dt><dd>Per-cell yield maps, evaluated on unseen seasons</dd></div></dl></section>
+
+</div></header>
+<div class="wrap case-body">
+<div class="case-main">
+<figure class="lead-fig capa capa-lead"><img src="../../../assets/img/capas/piat.jpg" alt="AI-generated illustration: a farmer checks a phone beside a corn field, with a silo and dairy cattle behind." width="1280" height="800" class="capa-img"><figcaption class="ia-cap">AI-generated illustration</figcaption></figure>
+<section class="case-sec"><h2>Problem</h2><p>Crop estimates work at municipality or state level, so every farmer in a municipality gets the same number. For a smallholder or a dairy cooperative the question is different: how much maize and sorghum each farm will harvest for the silo, whether it feeds the herd all year, and where to invest.</p></section>
+<section class="case-sec"><h2>Data and scale</h2><ul><li>Label: IBGE/SIDRA production and area per municipality for soybean, maize and sorghum.</li><li>Per-cell features: FLDAS and CHIRPS climate, MODIS vegetation indices and temperature, ANADEM terrain and MapBiomas cropland fractions.</li><li>Crop-specific phenological windows, so each variable is measured in the stage where it matters.</li></ul></section>
+<section class="case-sec"><h2>Approach</h2><ul><li>ExtraTrees as the final model, compared with LightGBM, XGBoost and CatBoost under the same validation.</li><li>Year as an explicit technology trend, to separate technology gains from climate effects.</li><li>Shapley values (SHAP) for interpretation and conformal prediction for intervals.</li><li>AI agents under construction that query the base by farm coordinates: forecast, climate series, anomaly and regional benchmark.</li></ul></section>
+<section class="case-sec case-val"><h2>How I validated it</h2><ul><li>Each season is predicted by a model that never saw it in training.</li><li>Feature selection inside the fold. That rule exposed a leak inflating sorghum, fixed before reporting.</li><li>Each variable competes with a shuffled copy of itself. Soil variables failed and were dropped.</li></ul></section>
+<section class="case-sec case-res"><h2>Result</h2><ul><li>Per-cell yield maps for soybean, maize and sorghum, evaluated on seasons the model never saw.</li><li>Satellite cropland fraction ranks among the top three drivers for maize and soybean.</li><li>Technical package prepared for Centelha 3 MG, a FAPEMIG startup program.</li></ul></section>
+<section class="case-sec"><h2>My role</h2><p>Author of the data asset, the model and the agent design, through GFX GEO.</p></section>
+<section class="case-sec"><h2>Figures</h2><div class="figs figs-big"><figure><a href="../../../assets/img/gfx-geo/piat-f06.jpg"><img src="../../../assets/img/gfx-geo/piat-f06.jpg" alt="Predicted soybean yield on the cell grid, 2022/23 harvest." width="1044" height="908" loading="lazy" decoding="async"></a><figcaption>Predicted soybean yield on the cell grid, 2022/23 harvest.</figcaption></figure><figure><a href="../../../assets/img/gfx-geo/piat-f07.jpg"><img src="../../../assets/img/gfx-geo/piat-f07.jpg" alt="Observed versus predicted on years the model never saw." width="1400" height="397" loading="lazy" decoding="async"></a><figcaption>Observed versus predicted on years the model never saw.</figcaption></figure><figure><a href="../../../assets/img/gfx-geo/piat-f05.jpg"><img src="../../../assets/img/gfx-geo/piat-f05.jpg" alt="Rainfall, NDVI, land surface temperature and TWI per cell." width="1400" height="1400" loading="lazy" decoding="async"></a><figcaption>Rainfall, NDVI, land surface temperature and TWI per cell.</figcaption></figure><figure><a href="../../../assets/img/gfx-geo/piat-f09.jpg"><img src="../../../assets/img/gfx-geo/piat-f09.jpg" alt="What drives the soybean prediction, by Shapley values." width="936" height="663" loading="lazy" decoding="async"></a><figcaption>What drives the soybean prediction, by Shapley values.</figcaption></figure></div></section>
+
+</div>
+<aside class="case-side">
+<h2>Stack</h2><ul class="tags"><li>Python</li><li>scikit-learn</li><li>ExtraTrees</li><li>SHAP</li><li>Conformal prediction</li><li>Google Earth Engine</li><li>PostGIS</li><li>AI agents</li></ul>
+
+<p class="case-cv"><a class="btn btn-solid" href="../../../assets/cv/ABEL_DA_SILVA_CRUVINEL_CV_SENIOR_DATA_SCIENTIST_2026-11_EN.pdf" download>Download CV (PDF)</a><a class="mail" href="mailto:abelsilva.eng@gmail.com">abelsilva.eng@gmail.com</a></p>
+</aside>
+</div>
+<nav class="case-nav" aria-label="Featured projects"><div class="wrap"><a href="../../projetos/tese-soja-satelite/index.html"><span>Previous</span>PhD: soybean yield from satellites, AI and game theory</a><a href="../../projetos/logs-auditoria/index.html"><span>Next case study</span>Information security for the PRF internal affairs office</a></div></nav>
+</main>
+<footer class="foot"><div class="wrap foot-in">
+<p><strong>Abel da Silva Cruvinel</strong><br>Senior Data Scientist | LLM | AI | Machine Learning | Geoprocessing | Geospatial Analytics | R&amp;D | Climate Change | Mining | Transport Infrastructure</p>
+<p><a href="mailto:abelsilva.eng@gmail.com">abelsilva.eng@gmail.com</a><br><a href="https://www.linkedin.com/in/abeldasilvacruvinel/" rel="noopener">LinkedIn</a> <span aria-hidden="true">/</span> <a href="https://lattes.cnpq.br/5608090350420567" rel="noopener">Lattes</a></p>
+<p><a href="../../cv/index.html">Full CV</a><br><a href="../../../assets/cv/ABEL_DA_SILVA_CRUVINEL_CV_SENIOR_DATA_SCIENTIST_2026-11_EN.pdf" download>Download CV (PDF)</a></p>
+<p class="foot-note">Hand-built in HTML, CSS and Python. No trackers.</p>
+</div></footer>
+<script src="../../../assets/js/site.js" defer></script>
+</body>
+</html>
