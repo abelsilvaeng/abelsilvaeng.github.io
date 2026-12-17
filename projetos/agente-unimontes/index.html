@@ -36,7 +36,7 @@
 </div></header>
 <div class="wrap case-body">
 <div class="case-main">
-<figure class="lead-fig capa capa-lead"><img src="../../assets/img/capas/agente-unimontes.jpg" alt="Ilustração gerada por IA: estudante conversa com o agente pelo celular numa biblioteca, com o professor ao fundo." width="1280" height="800" class="capa-img"><figcaption class="ia-cap">Ilustração gerada por IA</figcaption></figure>
+
 <section class="case-sec"><h2>Problema</h2><p>Professor e turma precisavam de um assistente disponível a qualquer hora, que respondesse sobre o conteúdo da disciplina e sobre a situação de cada aluno, sem que o dado de um aluno chegasse a outro.</p></section>
 <section class="case-sec"><h2>Dados e escala</h2><ul><li>Conhecimento: material do plano de ensino, convertido com Docling e indexado no Qdrant, com fonte, capítulo e página.</li><li>Dados individuais: notas, frequência e prazos em PostgreSQL, fora da base vetorial.</li></ul></section>
 <section class="case-sec"><h2>Abordagem</h2><ul><li>Material didático convertido com Docling e indexado no Qdrant, com citação de fonte, capítulo e página.</li><li>Nota, frequência e prazos em PostgreSQL com Row-Level Security. A identidade vem do canal, e o valor entra na resposta depois da geração, sem passar pelo modelo.</li><li>Filtro por turma no servidor e filtro de saída que barra dado de outro aluno e registra o caso para o professor.</li><li>Portal do professor em Spring Boot e React para subir o material e acompanhar a turma.</li></ul></section>

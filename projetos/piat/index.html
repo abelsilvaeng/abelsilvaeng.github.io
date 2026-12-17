@@ -36,7 +36,7 @@
 </div></header>
 <div class="wrap case-body">
 <div class="case-main">
-<figure class="lead-fig capa capa-lead"><img src="../../assets/img/capas/piat.jpg" alt="Mapas das variáveis do modelo PIAT no Alto Paranaíba: precipitação, NDVI, temperatura de superfície e índice topográfico de umidade." width="1280" height="800" class="capa-img"></figure>
+
 <section class="case-sec"><h2>Problema</h2><p>As estimativas de safra trabalham por município ou estado, e todo produtor do mesmo município recebe o mesmo número. Para o pequeno produtor e para a cooperativa de leite a pergunta é outra: quanto milho e sorgo cada propriedade vai colher para o silo, se o volume alimenta o rebanho o ano todo e onde vale investir.</p></section>
 <section class="case-sec"><h2>Dados e escala</h2><ul><li>Rótulo: produção e área do IBGE/SIDRA por município, para soja, milho e sorgo.</li><li>Atributos por célula: clima do FLDAS e do CHIRPS, índices de vegetação e temperatura do MODIS, relevo do ANADEM e frações de lavoura do MapBiomas.</li><li>Janelas fenológicas próprias de cada cultura, para medir cada variável na fase em que ela pesa.</li></ul></section>
 <section class="case-sec"><h2>Abordagem</h2><ul><li>ExtraTrees como modelo final, comparado com LightGBM, XGBoost e CatBoost na mesma validação.</li><li>Ano como tendência tecnológica explícita, para separar ganho de tecnologia de efeito do clima.</li><li>Interpretação por valores de Shapley (SHAP) e intervalo de previsão por predição conformal.</li><li>Agentes de IA em construção, que consultam a base pela coordenada da propriedade: previsão, série climática, anomalia e comparação com a região.</li></ul></section>

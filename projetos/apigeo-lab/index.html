@@ -36,7 +36,7 @@
 </div></header>
 <div class="wrap case-body">
 <div class="case-main">
-<figure class="lead-fig capa capa-lead"><img src="../../assets/img/capas/apigeo-lab.jpg" alt="Ilustração gerada por IA: rodovias à noite entre morros, com rotas calculadas em destaque." width="1280" height="800" class="capa-img"><figcaption class="ia-cap">Ilustração gerada por IA</figcaption></figure>
+
 <section class="case-sec"><h2>Problema</h2><p>Cada pergunta da operação rodoviária costuma ganhar uma ferramenta própria, com mapa e regra de distância próprios, e os números deixam de conversar. O APIGEO Lab testa o caminho inverso: um único grafo viário e um único cálculo de rota servindo a todos os produtos.</p></section>
 <section class="case-sec"><h2>Dados e escala</h2><ul><li>Malha viária do OpenStreetMap com 15,3 milhões de trechos, montada como grafo de rotas.</li><li>4.296 km de rodovia federal medidos no piloto do Paraná.</li><li>Acidentes e velocidade vêm dos dados abertos da PRF. Posição de viaturas, ocorrências criminais, notas fiscais e leituras de placa são simuladas no piloto.</li></ul></section>
 <section class="case-sec"><h2>Abordagem</h2><ul><li>Grafo viário em PostgreSQL/PostGIS e pgRouting, com a base de cálculo herdada da APIGEO, a API de localização em produção.</li><li>Serviços em Python, FastAPI, Redis e Docker, compartilhados por todos os produtos.</li><li>Central 191, Ocorrências, Atendimento, Cobertura, Acidentes e Trechos críticos sobre o mesmo mapa.</li><li>Velocidade, Ronda, Escolta, Fronteira, Cargas e Interdição sobre o mesmo cálculo de rota.</li></ul></section>

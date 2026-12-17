@@ -36,7 +36,7 @@
 </div></header>
 <div class="wrap case-body">
 <div class="case-main">
-<figure class="lead-fig capa capa-lead"><img src="../../../assets/img/capas/logs-auditoria.jpg" alt="AI-generated illustration: rows of access logs with a regular pattern highlighted by a magnifying glass." width="1280" height="800" class="capa-img"><figcaption class="ia-cap">AI-generated illustration</figcaption></figure>
+
 <section class="case-sec"><h2>Problem</h2><p>Internal Affairs needed to know when the use of corporate systems looked like automation rather than a person. The logs lived in Azure Data Explorer, and the per-query result size limit in that environment (about 64 MB) made a single-query analysis impossible: extraction had to be paginated and resume where it stopped after failures.</p></section>
 <section class="case-sec"><h2>Data and scale</h2><ul><li>About 890 million audit and enforcement records from 2024 to 2026, over 280 GB.</li><li>With the 2023 series (about 338 million records), the analyzed base exceeds 1 billion records.</li><li>Sources: Azure Data Explorer and a remote relational database. Because this is a law enforcement agency, system, table and user names are not shown.</li></ul></section>
 <section class="case-sec"><h2>Approach</h2><ul><li>Incremental Python extractor with id pagination, disk checkpoints, retries and deduplication.</li><li>Over 280 GB loaded into a tuned MySQL, rebuilding indexes after the load (3 to 5 times faster).</li><li>Monthly per-user profiles with window functions: per-minute rate, dispersion, coefficient of variation and extreme percentiles.</li><li>Heuristic regularity and spike rules on the profiles, which prioritize human review.</li></ul></section>

@@ -36,7 +36,7 @@
 </div></header>
 <div class="wrap case-body">
 <div class="case-main">
-<figure class="lead-fig capa capa-lead"><img src="../../assets/img/capas/mapas-multimodais.jpg" alt="Mapa Multimodal do Brasil, edição 2025, do DNIT." width="1280" height="800" class="capa-img"></figure>
+
 <section class="case-sec"><h2>Problema</h2><p>Cada UF tem forma e tamanho próprios, e a diagramação era feita mapa a mapa: o conjunto levava cerca de 4 meses. O objetivo era que o banco decidisse o layout, para que cada nova versão do SNV virasse mapa sem retrabalho.</p></section>
 <section class="case-sec"><h2>Dados e escala</h2><ul><li>27 mapas em A0: 26 de UFs (Goiás e o Distrito Federal juntos) e o do Brasil.</li><li>20 UFs em paisagem e 6 em retrato, com a orientação guardada no banco.</li><li>Bases oficiais organizadas por esquemas temáticos no PostGIS, em SIRGAS 2000.</li></ul></section>
 <section class="case-sec"><h2>Abordagem</h2><ul><li>Medi os mapas publicados e transformei a posição e o tamanho de cada elemento em regras de layout para o A0.</li><li>Views de cobertura no PostGIS por orientação de papel, com uma máscara que realça a UF da vez.</li><li>Três layouts de atlas (paisagem, retrato e Brasil) em que posição, tamanho e escala são expressões lidas do banco.</li><li>Escala automática e encartes especiais, como Fernando de Noronha e o Distrito Federal.</li></ul></section>

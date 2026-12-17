@@ -36,7 +36,7 @@
 </div></header>
 <div class="wrap case-body">
 <div class="case-main">
-<figure class="lead-fig capa capa-lead"><img src="../../../assets/img/capas/apigeo-lab.jpg" alt="AI-generated illustration: highways at night through hills, with computed routes highlighted." width="1280" height="800" class="capa-img"><figcaption class="ia-cap">AI-generated illustration</figcaption></figure>
+
 <section class="case-sec"><h2>Problem</h2><p>Each operational question tends to get its own tool, with its own map and distance rule, and the numbers stop agreeing. APIGEO Lab tests the opposite: one road graph and one routing engine serving every product.</p></section>
 <section class="case-sec"><h2>Data and scale</h2><ul><li>OpenStreetMap road network with 15.3 million segments, built as a routing graph.</li><li>4,296 km of federal highway measured in the Paraná pilot.</li><li>Crashes and speed come from PRF open data. Patrol positions, criminal incidents, invoices and plate reads are simulated in the pilot.</li></ul></section>
 <section class="case-sec"><h2>Approach</h2><ul><li>Road graph in PostgreSQL/PostGIS and pgRouting, reusing the routing core of APIGEO, the geocoding API in production.</li><li>Python, FastAPI, Redis and Docker services shared by every product.</li><li>Emergency dispatch, incidents, response, coverage, crashes and critical segments on the same map.</li><li>Speed, patrol, escort, border, cargo and road closure products on the same routing engine.</li></ul></section>

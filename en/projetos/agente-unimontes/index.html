@@ -36,7 +36,7 @@
 </div></header>
 <div class="wrap case-body">
 <div class="case-main">
-<figure class="lead-fig capa capa-lead"><img src="../../../assets/img/capas/agente-unimontes.jpg" alt="AI-generated illustration: a student chats with the agent on a phone in a library, with the professor behind." width="1280" height="800" class="capa-img"><figcaption class="ia-cap">AI-generated illustration</figcaption></figure>
+
 <section class="case-sec"><h2>Problem</h2><p>A professor and a class needed an assistant available at any hour, answering about course content and each student&#x27;s standing, without one student&#x27;s data ever reaching another.</p></section>
 <section class="case-sec"><h2>Data and scale</h2><ul><li>Knowledge: course syllabus material converted with Docling and indexed in Qdrant, with source, chapter and page.</li><li>Individual data: grades, attendance and deadlines in PostgreSQL, outside the vector store.</li></ul></section>
 <section class="case-sec"><h2>Approach</h2><ul><li>Course material converted with Docling and indexed in Qdrant, citing source, chapter and page.</li><li>Grades, attendance and deadlines in PostgreSQL with Row-Level Security. Identity comes from the channel, and the value enters the answer after generation, never through the model.</li><li>Server-side class filter and an output filter that stops another student&#x27;s data and logs the case for the professor.</li><li>Professor portal in Spring Boot and React to upload material and follow the class.</li></ul></section>
