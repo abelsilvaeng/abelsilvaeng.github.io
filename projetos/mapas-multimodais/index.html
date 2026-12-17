@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Criação de rotina automatizada da geração dos Mapas Multimodais do Departamento Nacional de Infraestrutura de Transportes - DNIT | Abel da Silva Cruvinel</title>
-<meta name="description" content="Automatizei a confecção cartográfica dos 27 Mapas Multimodais do DNIT, dos estados e do Brasil, com uma rotina dirigida pelo banco PostgreSQL/PostGIS. A produ">
+<meta name="description" content="Automatizei a confecção cartográfica dos 27 Mapas Multimodais do DNIT, dos estados e do Brasil, com uma rotina dirigida pelo banco PostgreSQL/PostGIS. A geraç">
 <link rel="canonical" href="https://abelsilvaeng.github.io/projetos/mapas-multimodais/">
 <link rel="alternate" hreflang="pt-BR" href="https://abelsilvaeng.github.io/projetos/mapas-multimodais/">
 <link rel="alternate" hreflang="en" href="https://abelsilvaeng.github.io/en/projetos/mapas-multimodais/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Criação de rotina automatizada da geração dos Mapas Multimodais do Departamento Nacional de Infraestrutura de Transportes - DNIT | Abel da Silva Cruvinel">
-<meta property="og:description" content="Automatizei a confecção cartográfica dos 27 Mapas Multimodais do DNIT, dos estados e do Brasil, com uma rotina dirigida pelo banco PostgreSQL/PostGIS. A produ">
+<meta property="og:description" content="Automatizei a confecção cartográfica dos 27 Mapas Multimodais do DNIT, dos estados e do Brasil, com uma rotina dirigida pelo banco PostgreSQL/PostGIS. A geraç">
 <meta name="theme-color" content="#FAFAF7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F766E'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%23fff'%3EAC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -26,7 +26,7 @@
 <header class="case-head"><div class="wrap">
 <p class="crumb"><a href="../../index.html">Início</a><span aria-hidden="true">/</span><a href="../../index.html#trabalhos">Projetos de destaque</a></p>
 <h1>Criação de rotina automatizada da geração dos Mapas Multimodais do Departamento Nacional de Infraestrutura de Transportes - DNIT</h1>
-<p class="lede">Automatizei a confecção cartográfica dos 27 Mapas Multimodais do DNIT, dos estados e do Brasil, com uma rotina dirigida pelo banco PostgreSQL/PostGIS. A produção anual do conjunto, que levava cerca de 4 meses, passou a caber em 1 dia, e a geração dos mapas roda em minutos.</p>
+<p class="lede">Automatizei a confecção cartográfica dos 27 Mapas Multimodais do DNIT, dos estados e do Brasil, com uma rotina dirigida pelo banco PostgreSQL/PostGIS. A geração anual dos mapas atualizados de cada unidade da federação, junto com o nacional, levava cerca de 4 meses e hoje é uma rotina que leva minutos.</p>
 <div class="case-top">
 <p class="case-num"><strong class="mono">27 mapas</strong><span>oficiais em A0, das UFs e do Brasil, gerados automaticamente a partir do banco</span></p>
 <dl class="case-meta"><div><dt>Onde</dt><dd>DNIT</dd></div><div><dt>Período</dt><dd class="mono">2023 - 2025</dd></div><div><dt>Papel</dt><dd>Autor do método, do banco, dos layouts de atlas, da nota técnica e do manual.</dd></div></dl>
@@ -41,7 +41,7 @@
 <section class="case-sec"><h2>Dados e escala</h2><ul><li>27 mapas em A0: 26 de UFs (Goiás e o Distrito Federal juntos) e o do Brasil.</li><li>20 UFs em paisagem e 6 em retrato, com a orientação guardada no banco.</li><li>Bases oficiais organizadas por esquemas temáticos no PostGIS, em SIRGAS 2000.</li></ul></section>
 <section class="case-sec"><h2>Abordagem</h2><ul><li>Medi os mapas publicados e transformei a posição e o tamanho de cada elemento em regras de layout para o A0.</li><li>Views de cobertura no PostGIS por orientação de papel, com uma máscara que realça a UF da vez.</li><li>Três layouts de atlas (paisagem, retrato e Brasil) em que posição, tamanho e escala são expressões lidas do banco.</li><li>Escala automática e encartes especiais, como Fernando de Noronha e o Distrito Federal.</li></ul></section>
 <section class="case-sec case-val"><h2>Como validei</h2><ul><li>Cada mapa gerado conferido contra as regras medidas nas edições anteriores.</li><li>Projeto mantido até a versão 202410A do SNV, com o processo reproduzido pela equipe.</li></ul></section>
-<section class="case-sec case-res"><h2>Resultado</h2><ul><li>Confecção anual dos 27 mapas reduzida de cerca de 4 meses para 1 dia, com a geração automática rodando em minutos.</li><li>Mapas oficiais em A0 publicados no portal do DNIT.</li><li>Método registrado na Nota Técnica 101/2023 e num manual para a equipe, assinados por mim.</li></ul></section>
+<section class="case-sec case-res"><h2>Resultado</h2><ul><li>Geração anual dos 27 mapas reduzida de cerca de 4 meses para uma rotina de minutos.</li><li>Mapas oficiais em A0 publicados no portal do DNIT.</li><li>Método registrado na Nota Técnica 101/2023 e num manual para a equipe, assinados por mim.</li></ul></section>
 <section class="case-sec"><h2>Meu papel</h2><p>Autor do método, do banco, dos layouts de atlas, da nota técnica e do manual.</p></section>
 <section class="case-sec"><h2>Figuras</h2><div class="figs figs-big"><figure><a href="../../assets/img/dnit/mapas-multimodais-f02.jpg"><img src="../../assets/img/dnit/mapas-multimodais-f02.jpg" alt="Goiás e Distrito Federal, com o encarte do DF" width="1400" height="991" loading="lazy" decoding="async"></a><figcaption>Goiás e Distrito Federal, com o encarte do DF <span class="cred">Crédito: DNIT, Mapas Multimodais 2023. Reprodução sem alterações.</span></figcaption></figure><figure><a href="../../assets/img/dnit/mapas-multimodais-f03.jpg"><img src="../../assets/img/dnit/mapas-multimodais-f03.jpg" alt="Maranhão no layout retrato" width="990" height="1400" loading="lazy" decoding="async"></a><figcaption>Maranhão no layout retrato <span class="cred">Crédito: DNIT, Mapas Multimodais 2023. Reprodução sem alterações.</span></figcaption></figure><figure><a href="../../assets/img/dnit/mapas-multimodais-f04.jpg"><img src="../../assets/img/dnit/mapas-multimodais-f04.jpg" alt="Pernambuco, com o encarte de Fernando de Noronha" width="1400" height="991" loading="lazy" decoding="async"></a><figcaption>Pernambuco, com o encarte de Fernando de Noronha <span class="cred">Crédito: DNIT, Mapas Multimodais 2023. Reprodução sem alterações.</span></figcaption></figure></div></section>
 
