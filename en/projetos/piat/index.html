@@ -36,7 +36,7 @@
 </div></header>
 <div class="wrap case-body">
 <div class="case-main">
-<figure class="lead-fig capa capa-lead"><img src="../../../assets/img/capas/piat.jpg" alt="AI-generated illustration: a farmer checks a phone beside a corn field, with a silo and dairy cattle behind." width="1280" height="800" class="capa-img"><figcaption class="ia-cap">AI-generated illustration</figcaption></figure>
+<figure class="lead-fig capa capa-lead"><img src="../../../assets/img/capas/piat.jpg" alt="Maps of PIAT model variables in Alto Paranaíba: rainfall, NDVI, land surface temperature and topographic wetness index." width="1280" height="800" class="capa-img"></figure>
 <section class="case-sec"><h2>Problem</h2><p>Crop estimates work at municipality or state level, so every farmer in a municipality gets the same number. For a smallholder or a dairy cooperative the question is different: how much maize and sorghum each farm will harvest for the silo, whether it feeds the herd all year, and where to invest.</p></section>
 <section class="case-sec"><h2>Data and scale</h2><ul><li>Label: IBGE/SIDRA production and area per municipality for soybean, maize and sorghum.</li><li>Per-cell features: FLDAS and CHIRPS climate, MODIS vegetation indices and temperature, ANADEM terrain and MapBiomas cropland fractions.</li><li>Crop-specific phenological windows, so each variable is measured in the stage where it matters.</li></ul></section>
 <section class="case-sec"><h2>Approach</h2><ul><li>ExtraTrees as the final model, compared with LightGBM, XGBoost and CatBoost under the same validation.</li><li>Year as an explicit technology trend, to separate technology gains from climate effects.</li><li>Shapley values (SHAP) for interpretation and conformal prediction for intervals.</li><li>AI agents under construction that query the base by farm coordinates: forecast, climate series, anomaly and regional benchmark.</li></ul></section>
@@ -52,7 +52,7 @@
 <p class="case-cv"><a class="btn btn-solid" href="../../../assets/cv/ABEL_DA_SILVA_CRUVINEL_CV_SENIOR_DATA_SCIENTIST_2026-11_EN.pdf" download>Download CV (PDF)</a><a class="mail" href="mailto:abelsilva.eng@gmail.com">abelsilva.eng@gmail.com</a></p>
 </aside>
 </div>
-<nav class="case-nav" aria-label="Featured projects"><div class="wrap"><a href="../../projetos/tese-soja-satelite/index.html"><span>Previous</span>PhD: soybean yield from satellites, AI and game theory</a><a href="../../projetos/logs-auditoria/index.html"><span>Next case study</span>Information security for the PRF internal affairs office</a></div></nav>
+<nav class="case-nav" aria-label="Featured projects"><div class="wrap"><a href="../../projetos/tese-soja-satelite/index.html"><span>Previous</span>A crop yield forecasting model built on multi-satellite data made available by NASA</a><a href="../../projetos/logs-auditoria/index.html"><span>Next case study</span>Information security for the PRF internal affairs office</a></div></nav>
 </main>
 <footer class="foot"><div class="wrap foot-in">
 <p><strong>Abel da Silva Cruvinel</strong><br>Senior Data Scientist | LLM | AI | Machine Learning | Geoprocessing | Geospatial Analytics | R&amp;D | Climate Change | Mining | Transport Infrastructure</p>

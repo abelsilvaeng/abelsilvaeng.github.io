@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhD: soybean yield from satellites, AI and game theory | Abel da Silva Cruvinel</title>
+<title>A crop yield forecasting model built on multi-satellite data made available by NASA | Abel da Silva Cruvinel</title>
 <meta name="description" content="A predictive soybean yield model built only on multi-satellite climate data supplied by NASA, with no weather station. It combines gradient boosting with Shap">
 <link rel="canonical" href="https://abelsilvaeng.github.io/en/projetos/tese-soja-satelite/">
 <link rel="alternate" hreflang="pt-BR" href="https://abelsilvaeng.github.io/projetos/tese-soja-satelite/">
 <link rel="alternate" hreflang="en" href="https://abelsilvaeng.github.io/en/projetos/tese-soja-satelite/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PhD: soybean yield from satellites, AI and game theory | Abel da Silva Cruvinel">
+<meta property="og:title" content="A crop yield forecasting model built on multi-satellite data made available by NASA | Abel da Silva Cruvinel">
 <meta property="og:description" content="A predictive soybean yield model built only on multi-satellite climate data supplied by NASA, with no weather station. It combines gradient boosting with Shap">
 <meta name="theme-color" content="#FAFAF7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F766E'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='700' text-anchor='middle' fill='%23fff'%3EAC%3C/text%3E%3C/svg%3E">
@@ -25,7 +25,7 @@
 <main id="conteudo" class="case">
 <header class="case-head"><div class="wrap">
 <p class="crumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#trabalhos">Featured projects</a></p>
-<h1>PhD: soybean yield from satellites, AI and game theory</h1>
+<h1>A crop yield forecasting model built on multi-satellite data made available by NASA</h1>
 <p class="lede">A predictive soybean yield model built only on multi-satellite climate data supplied by NASA, with no weather station. It combines gradient boosting with Shapley values, from game theory, to select the variables that most affect yield at each crop stage. UFU filed the method as a patent application.</p>
 <div class="case-top">
 <p class="case-num"><strong class="mono">Patent application</strong><span>BR 10 2025 019783 9 (INPI, owned by UFU), covering the thesis method</span></p>
@@ -36,7 +36,7 @@
 </div></header>
 <div class="wrap case-body">
 <div class="case-main">
-<figure class="lead-fig capa capa-lead"><img src="../../../assets/img/capas/tese-soja-satelite.jpg" alt="AI-generated illustration: a satellite in orbit and, seen from space, pivot-irrigated fields under a spiral storm." width="1280" height="800" class="capa-img"><figcaption class="ia-cap">AI-generated illustration</figcaption></figure>
+<figure class="lead-fig capa capa-lead"><img src="../../../assets/img/capas/tese-soja-satelite.jpg" alt="AI-generated illustration: the NASA logo over Earth seen from space and pivot-irrigated fields under a spiral storm." width="1280" height="800" class="capa-img"><figcaption class="ia-cap">AI-generated illustration</figcaption></figure>
 <section class="case-sec"><h2>Problem</h2><p>Crop forecasting in Brazil depends on weather stations, which have gaps and sparse coverage exactly in the country&#x27;s largest soybean region. The thesis question: can satellites replace the station?</p></section>
 <section class="case-sec"><h2>Data and scale</h2><ul><li>Monthly FLDAS/NOAH series (NASA), downloaded automatically with file integrity logging.</li><li>24 climate variables turned into 216 features per season, organized by the months of the soybean cycle.</li><li>Municipal production from IBGE/SIDRA, 1989 to 2022.</li></ul></section>
 <section class="case-sec"><h2>Approach</h2><ul><li>Automated download of 34 FLDAS/NOAH seasons and extraction of 24 variables per municipality from NetCDF (xarray).</li><li>216 features organized by the months of the soybean cycle, joined to IBGE/SIDRA municipal production from 1989 to 2022.</li><li>Gradient-boosted decision trees with z-score standardization, evaluated outside training.</li><li>Shapley values (SHAP) to rank each variable by month and crop stage.</li></ul></section>

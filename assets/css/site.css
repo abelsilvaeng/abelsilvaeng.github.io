@@ -882,3 +882,6 @@ main .case-sec li,main .pj-cols li,main .como-i p{text-align:justify;-webkit-hyp
 .loop-cards .card-p{display:block;-webkit-line-clamp:unset;overflow:visible}
 @media (max-width:1100px){.loop-cards .card{width:calc((100cqw - var(--g)) / 2)}}
 @media (max-width:640px){.loop-cards .card{width:100cqw}}
+
+/* capa no caso: menor, para não pesar sobre o texto */
+.case-main .capa-lead{max-width:560px}
