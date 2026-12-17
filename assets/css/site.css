@@ -843,3 +843,11 @@ details.par5[open] .gantt{margin-top:18px}
 .cv-id .role-list .ri{white-space:nowrap}
 .cv-id .role-list .role-sep{color:#9DB8B1;font-weight:400}
 @media (max-width:720px){.cv-id .role-list .role-sep{display:inline}.cv-id .role-list .ri:last-child{display:inline;font-weight:600;font-size:inherit;margin-top:0;color:var(--teal-deep)}}
+
+/* municípios do painel: 34 brasões em grade mais fechada */
+.inst-in .logos-rmbh{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 6px}
+.inst-in .logos-rmbh .lg-item{justify-content:flex-start}
+.inst-in .logos-rmbh .lg-item img{height:38px!important}
+.inst-in .logos-rmbh .lg-cap{font-size:10.5px;line-height:1.2}
+@media (max-width:1100px){.inst-in .logos-rmbh{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:640px){.inst-in .logos-rmbh{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 4px}.inst-in .logos-rmbh .lg-item img{height:32px!important}.inst-in .logos-rmbh .lg-cap{font-size:9.5px}}
