@@ -870,3 +870,7 @@ details.par5[open] .gantt{margin-top:18px}
 .ia-cap{margin-top:6px;font:500 12px/1.3 var(--mono);color:var(--muted)}
 @media (max-width:640px){.loop-cards .card{width:262px}.loop{--g:18px}.loop-mun{--g:10px}.loop-mun .lg-item{width:84px}}
 
+
+/* texto justificado (pedido do Abel, 17/12/2026): parágrafos e itens de lista corridos, com hifenização */
+main p:not(.card-meta):not(.card-res):not(.crumb):not(.case-num):not(.inst-h):not(.lg-cap):not(.sec-cta):not(.case-cta):not(.case-cv),
+main .case-sec li,main .pj-cols li,main .como-i p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
