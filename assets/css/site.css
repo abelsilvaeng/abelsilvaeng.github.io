@@ -900,3 +900,5 @@ main .case-sec li,main .pj-cols li,main .como-i p{text-align:justify;-webkit-hyp
 .case-contato li{display:grid;gap:2px}
 .case-contato span{font-size:.78rem;color:var(--ink-3,#64748b)}
 .case-contato a{overflow-wrap:anywhere}
+
+.loop-cards .card .mono,.case-num strong{overflow-wrap:anywhere}
